@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Recharge Card Generator</title>
+        <link rel="stylesheet" href="./rechargeCardGenerator.css" />
+    </head>
+    <body>
+        <div class="container">
+            <h2>Recharge Card Generator</h2>
+
+            <div class="form-section">
+                <label>Enter Pin:</label>
+                <input type="text" id="rechargePin" placeholder="Enter pin" />
+                <button class="btn blue" onclick="rechargeAirtime()">Recharge</button>
+
+                <label>Select Network:</label>
+                <select id="network">
+                    <option value="9mobile">9MOBILE</option>
+                    <option value="mtn">MTN</option>
+                    <option value="airtel">AIRTEL</option>
+                    <option value="glo">GLO</option>
+                </select>
+            </div>
+
+            <div class="form-section">
+                <label for="amount">Amount:</label>
+                <select id="amount">
+                    <option>100</option>
+                    <option>200</option>
+                    <option>500</option>
+                    <option>1000</option>
+                </select>
+
+                <label for="code">Code:</label>
+                <input type="text" placeholder="Enter code" id="airtimePin" readonly/>
+
+                <button onclick="generateAirtime()" class="btn green" id="generateButton">Generate</button>
+                <button onclick="savePin()" class="btn green">Save Pin</button>
+            </div>
+
+            <table id="displayAllAirtime">
+            </table>
+        </div>
+    </body>
+    <script src="./recargeCardGenerator.js">
+    </script>
+</html>
