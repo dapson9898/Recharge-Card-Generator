@@ -20,8 +20,6 @@ function savePin() {
     let date = new Date().toLocaleDateString();
     let mynetwork = document.getElementById("network");
     let myamount = document.getElementById("amount");
-    let mygenerateButton = document.getElementById("generateButton");
-    let isused = false;
     let code = "5";
     for (var i = 0; i < 15; i++) {
         code += Math.ceil(Math.random() * 10);
