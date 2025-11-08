@@ -4,9 +4,7 @@ let airtimeId = 0;
 function generateAirtime() {
     let myairtimePin = document.getElementById("airtimePin");
     let code = "5";
-    for (var i = 0; i < 15; i++) {
-        code += Math.ceil(Math.random() * 10);
-    }
+    code += Math.ceil(Math.random() * 999999999999999);
     myairtimePin.value = code;
 }
 
@@ -18,36 +16,28 @@ function savePin() {
     }
 
     let date = new Date().toLocaleDateString();
-    let mynetwork = document.getElementById("network");
-    let myamount = document.getElementById("amount");
-    let code = "5";
-    for (var i = 0; i < 15; i++) {
-        code += Math.ceil(Math.random() * 10);
-    }
-    code = "*" + checkRechargeCode(mynetwork.value) + "*" + code + "#";
+    let mynetwork = document.getElementById("network").value;
+    let myamount = document.getElementById("amount").value;
+    
+    let rechargeCode = mynetwork == "airtel"? "123": mynetwork == "glo"? "777": mynetwork == "mtn"? "555": "999"
+    let code = "*" + rechargeCode + "*" + myairtimePin.value + "#";
     myairtimePin.value = code;
     airtimeDetail = {
         id: ++airtimeId,
-        network: mynetwork.value,
+        network: mynetwork,
         pin: code,
-        amount: myamount.value,
+        amount: myamount,
         dateCreated: date,
         dateUsed: "Not yet Used",
         status: "Unused",
     };
-    allAirtime.push(airtimeDetail);
-    // console.log(mynetwork.value, myamount.value, code, date)
-    // console.log(allAirtime)
+    allAirtime.push(airtimeDetail);``
     myairtimePin.value = "";
     displayAllAirtime();
 }
 
 function displayAllAirtime() {
     let mydisplayAllAirtime = document.getElementById("displayAllAirtime");
-    // if(allAirtime.length == 0){
-    //     mydisplayAllAirtime.innerHTML = ""
-    //     return
-    // }
     console.log(allAirtime);
     mydisplayAllAirtime.innerHTML = `
             <tr>
@@ -82,18 +72,6 @@ function deleteAirtime(index) {
     displayAllAirtime();
 }
 
-function checkRechargeCode(network) {
-    if (network == "9mobile") {
-        return "999";
-    } else if (network == "mtn") {
-        return "555";
-    } else if (network == "airtel") {
-        return "123";
-    } else {
-        return "777";
-    }
-}
-
 function rechargeAirtime() {
     let date = new Date().toLocaleDateString();
     let myrechargePin = document.getElementById("rechargePin");
@@ -102,7 +80,6 @@ function rechargeAirtime() {
         return;
     }
     allAirtime.map((airtime, index) => {
-        // console.log(myrechargePin.value, airtime.pin)
         if (airtime.pin == myrechargePin.value) {
             alert("Recharge successful.");
             myrechargePin.value = "";
